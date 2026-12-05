@@ -41,13 +41,13 @@ export default function Home() {
 
   return <main className="shell">
     <header className="topbar"><div className="brand"><div className="logo">✳</div><span>NEXA <span style={{color:'var(--mint)'}}>IA</span></span></div><span className="tag">● Primera versión · Beta</span></header>
-    <section className="hero"><div className="eyebrow">Inteligencia para avanzar</div><h1>La inteligencia que impulsa tus ideas.</h1><p>Un espacio para conversar con IA, crear contenido y trabajar mejor. NEXA IA está diseñada para personas, profesionales y empresas.</p></section>
+    <section className="hero"><div className="symbol">äsistente Inteligente <\h3><p>pregunta,analiza,redacta y desarrolla ideas con ayuda de IA .<\p></p>r</div><h1>La inteligencia que impulsa tus ideas.</h1><p>Un espacio para conversar con IA, crear contenido y trabajar mejor. NEXA IA está diseñada para personas, profesionales y empresas.</p></section>
     <section className="grid">
-      <article className="card"><div className="symbol">✧</div><h3>Asistente inteligente</h3><p>Pregunta, analiza, redacta y desarrolla ideas con ayuda de IA.</p></article>
+      <article className="card"role=button"tabIndex=(0)stile=((cursor:¨´pointer´´))onclick=[()=document.getelementById(´workspace´)?.scrollIntoview([behavior:´smooth])] className="symbol">✧</div><h3>Asistente inteligente</h3><p>Pregunta, analiza, redacta y desarrolla ideas con ayuda de IA.</p></article>
       <article className="card"><div className="symbol">▦</div><h3>Negocios y costos</h3><p>Prepara presupuestos, cotizaciones y cálculos para tus proyectos.</p></article>
       <article className="card"><div className="symbol">◈</div><h3>Creatividad</h3><p>Genera conceptos, textos publicitarios e imágenes con IA.</p></article>
     </section>
-    <section className="workspace">
+    <section id ="workspace">
       <article className="panel"><h2>Chat inteligente</h2><p className="hint">Escribe una pregunta o utiliza uno de los ejemplos para comenzar.</p>
         <div className="chatbox" aria-live="polite">{messages.map((m,i)=><div key={i} className={`bubble ${m.role}`}>{m.content}</div>)}</div>
         <div className="composer"><textarea value={prompt} onChange={e=>setPrompt(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}} placeholder="Escribe tu mensaje..."/><button className="primary" onClick={()=>sendMessage()} disabled={busy}>Enviar ↑</button></div>
